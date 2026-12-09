@@ -1,6 +1,6 @@
 // Re-generate the static (no-JavaScript) markup inside index.html from the page's own script,
 // so file previewers that do not run scripts still show the full program, room setup and phones.
-// Run: node tools/prerender.js [index.html]   (run it on or before 2026-12-09, so no "зараз" marks get baked in)
+// Run: node tools/prerender.js [index.html]   (the live "now"/"past" highlight is set by the browser only, never baked in)
 "use strict";
 const fs = require("fs");
 const file = process.argv[2] || "index.html";
@@ -34,5 +34,7 @@ fill(/(<div id="prog">)[\s\S]*?(<\/div>\n<\/div><\/main>)/, "prog");
 fill(/(<div class="seg" id="sDay">)[\s\S]*?(<\/div>\n<div class="frow" id="sHall">)/, "sDay");
 fill(/(<div class="frow" id="sHall">)[\s\S]*?(<\/div>\n<\/section>\n<div id="suList">)/, "sHall");
 fill(/(<div id="suList">)[\s\S]*?(<\/div>\n<\/div><\/section>\n<\/div>\n\n<div id="phones">)/, "suList");
+fill(/(<div class="mgrid" id="models">)[\s\S]*?(<\/div>\n<div class="team">)/, "models");
+fill(/(<div class="mgrid" id="team">)[\s\S]*?(<\/div>\n<\/div>\n<\/div><\/section>)/, "team");
 fs.writeFileSync(file, html);
 console.log("prerendered: prog", els.prog.innerHTML.length, "chars; setup", els.suList.innerHTML.length, "chars");
